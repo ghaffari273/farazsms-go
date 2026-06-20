@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"math/rand"
 	"net/http"
 )
 
@@ -92,17 +93,17 @@ func line(l string) string {
 
 // Balance returns the account credit balance.
 func (c *Client) Balance() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/balance", nil)
+	return c.Request(http.MethodGet, "/ws/v1/account/balance", nil)
 }
 
 // Profile returns the account profile information.
 func (c *Client) Profile() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/profile", nil)
+	return c.Request(http.MethodGet, "/ws/v1/account/profile", nil)
 }
 
 // Lines returns the sender lines available on the account.
 func (c *Client) Lines() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/lines", nil)
+	return c.Request(http.MethodGet, "/ws/v1/lines/accessible", nil)
 }
 
 // SendPattern sends a pattern (template) message to a single recipient.
@@ -110,8 +111,8 @@ func (c *Client) SendPattern(code, recipient string, attributes map[string]strin
 	body := map[string]any{
 		"code":          code,
 		"recipient":     recipient,
-		"variable":      attributes,
-		"sender":        line(line_),
+		"attributes":    attributes,
+		"line_number":   line(line_),
 		"number_format": "english",
 	}
 	return c.Request(http.MethodPost, "/ws/v1/sms/pattern", body)
@@ -122,7 +123,7 @@ func (c *Client) SendSimple(text string, recipients []string, line_ string) (map
 	body := map[string]any{
 		"text":          text,
 		"recipients":    recipients,
-		"sender":        line(line_),
+		"line_number":   line(line_),
 		"number_format": "english",
 	}
 	return c.Request(http.MethodPost, "/ws/v1/sms/simple", body)
@@ -134,20 +135,34 @@ func (c *Client) SendVariable(text string, recipients []map[string]string, line_
 	body := map[string]any{
 		"text":          text,
 		"recipients":    recipients,
-		"sender":        line(line_),
+		"line_number":   line(line_),
 		"number_format": "english",
 	}
-	return c.Request(http.MethodPost, "/ws/v1/sms/variable", body)
+	return c.Request(http.MethodPost, "/ws/v1/sms/keywords", body)
+}
+
+// SendOtp sends a one-time code via your approved pattern. When token is empty a
+// 5-digit code is generated. varName defaults to "code". It returns the code that
+// was sent so you can store it and verify the user's input later.
+func (c *Client) SendOtp(recipient, pattern, token, varName, line_ string) (string, error) {
+	if token == "" {
+		token = fmt.Sprintf("%05d", rand.Intn(100000))
+	}
+	if varName == "" {
+		varName = "code"
+	}
+	_, err := c.SendPattern(pattern, recipient, map[string]string{varName: token}, line_)
+	return token, err
 }
 
 // CreatePattern registers a new message pattern (template).
 func (c *Client) CreatePattern(payload map[string]any) (map[string]any, error) {
-	return c.Request(http.MethodPost, "/ws/v1/pattern", payload)
+	return c.Request(http.MethodPost, "/ws/v1/patterns", payload)
 }
 
 // Patterns lists the account's message patterns.
 func (c *Client) Patterns() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/pattern", nil)
+	return c.Request(http.MethodGet, "/ws/v1/patterns", nil)
 }
 
 // Inbox returns received messages for the given page and limit.
@@ -157,20 +172,20 @@ func (c *Client) Inbox(page, limit int) (map[string]any, error) {
 
 // SendRequests lists prior send requests.
 func (c *Client) SendRequests() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/send-requests", nil)
+	return c.Request(http.MethodGet, "/ws/v1/send_request", nil)
 }
 
 // Phonebooks lists the account's phonebooks.
 func (c *Client) Phonebooks() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/phonebooks", nil)
+	return c.Request(http.MethodGet, "/ws/v1/phone_book", nil)
 }
 
 // Provinces lists available provinces.
 func (c *Client) Provinces() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/provinces", nil)
+	return c.Request(http.MethodGet, "/provinces", nil)
 }
 
 // NumberBanks lists available number banks.
 func (c *Client) NumberBanks() (map[string]any, error) {
-	return c.Request(http.MethodGet, "/ws/v1/number-banks", nil)
+	return c.Request(http.MethodGet, "/ws/v1/number_bank", nil)
 }
