@@ -62,7 +62,7 @@ func main() {
 - `CreatePattern(payload map[string]any)`, `Patterns()`
 - `Inbox(page, limit int)`, `SendRequests()`, `Phonebooks()`, `Provinces()`, `NumberBanks()`
 
-The base URL defaults to `https://api.iranpayamak.com`, requests carry the `Api-Key` header, and sends default to line `90008361` with `"number_format":"english"`. Full REST details are in the [Faraz SMS documentation](https://docs.farazsms.com).
+The base URL defaults to `https://api.farazsms.com`, requests carry the `Api-Key` header, and sends default to line `90008361` with `"number_format":"english"`. Full REST details are in the [Faraz SMS documentation](https://docs.farazsms.com).
 
 ## License
 

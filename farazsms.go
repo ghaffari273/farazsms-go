@@ -11,7 +11,7 @@ import (
 )
 
 // DefaultBaseURL is the Faraz SMS web service base URL.
-const DefaultBaseURL = "https://api.iranpayamak.com"
+const DefaultBaseURL = "https://api.farazsms.com"
 
 // DefaultLine is the default sender line used when none is provided.
 const DefaultLine = "90008361"
