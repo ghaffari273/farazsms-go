@@ -1,4 +1,4 @@
-// FarazSMS · IranPayamak (فراز اس ام اس · ایران پیامک) — https://farazsms.com · https://iranpayamak.com
+// Faraz SMS (فراز اس ام اس) — https://farazsms.com
 package farazsms
 
 import (
@@ -10,13 +10,13 @@ import (
 	"net/http"
 )
 
-// DefaultBaseURL is the IranPayamak / FarazSMS web service base URL.
+// DefaultBaseURL is the Faraz SMS web service base URL.
 const DefaultBaseURL = "https://api.iranpayamak.com"
 
 // DefaultLine is the default sender line used when none is provided.
 const DefaultLine = "90008361"
 
-// Client is a FarazSMS / IranPayamak API client.
+// Client is a Faraz SMS API client.
 type Client struct {
 	Key     string
 	BaseURL string
