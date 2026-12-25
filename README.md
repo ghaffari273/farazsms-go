@@ -1,11 +1,12 @@
 # farazsms-go
 
-**FarazSMS · IranPayamak** — فراز اس ام اس · ایران پیامک
+**Faraz SMS** — فراز اس ام اس
 
 - https://farazsms.com
-- https://iranpayamak.com
+- https://farazsms.com/price/
+- https://docs.farazsms.com
 
-A small, dependency-free Go client for the FarazSMS / IranPayamak web services. It uses only the Go standard library.
+A small, dependency-free Go client for the Faraz SMS web services. It uses only the Go standard library.
 
 ## Install
 
@@ -57,10 +58,11 @@ func main() {
 - `SendPattern(code, recipient string, attributes map[string]string, line string)`
 - `SendSimple(text string, recipients []string, line string)`
 - `SendVariable(text string, recipients []map[string]string, line string)`
+- `SendOtp(recipient, pattern, token, varName, line string)`
 - `CreatePattern(payload map[string]any)`, `Patterns()`
 - `Inbox(page, limit int)`, `SendRequests()`, `Phonebooks()`, `Provinces()`, `NumberBanks()`
 
-The base URL defaults to `https://api.iranpayamak.com`, requests carry the `Api-Key` header, and sends default to line `90008361` with `"number_format":"english"`.
+The base URL defaults to `https://api.iranpayamak.com`, requests carry the `Api-Key` header, and sends default to line `90008361` with `"number_format":"english"`. Full REST details are in the [Faraz SMS documentation](https://docs.farazsms.com).
 
 ## License
 
