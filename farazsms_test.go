@@ -9,8 +9,8 @@ import (
 	"testing"
 )
 
-func TestDefaultBaseURLUnchanged(t *testing.T) {
-	if DefaultBaseURL != "https://api.iranpayamak.com" {
+func TestDefaultBaseURL(t *testing.T) {
+	if DefaultBaseURL != "https://api.farazsms.com" {
 		t.Fatalf("DefaultBaseURL = %q", DefaultBaseURL)
 	}
 	c := New("test-key")
